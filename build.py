@@ -5,8 +5,8 @@ import pathlib, re
 ROOT = pathlib.Path(__file__).resolve().parent
 OUT = ROOT
 
-VERSION, SIZE, DATE, APK = "1.1.0", "174 KB", "25 November 2026", "downloads/VoxType-1.1.0.apk"
-SHA256 = "7588c776d91fb31468490f6654bdd24a6fe1c22c374bad18c34d5b534aa99306"
+VERSION, SIZE, DATE, APK = "1.2.0", "726 KB", "30 November 2026", "downloads/VoxType-1.2.0.apk"
+SHA256 = "4344506b80dba758682af286c213d1b4de972d101f0fd24aebf79497e4e55539"
 CERT = "52:5B:2F:12:A2:2F:F3:5B:D2:0E:71:F5:61:83:73:1B:EF:B8:4A:D0:28:DC:85:5D:95:39:55:66:2F:FA:D5:92"
 
 MIC = '<svg viewBox="0 0 24 24"><path fill="#fff" d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></svg>'
@@ -136,6 +136,11 @@ home = f'''<section class="hero">
     <div class="tile t-yellow"><div class="glyph">{ic('<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h4"/>')}</div><h3>Clipboard backup</h3><p>No text box selected? Your words are copied, never lost.</p></div>
     <div class="tile t-wide t-pill t-orange"><div class="glyph round">{I_BOLT}</div><div><h3>Start it your way</h3><p>The bubble, the notification, a Quick Settings tile, or the big button in the app.</p></div></div>
     <div class="tile t-wide t-stripes"><div class="glyph round">{ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')}</div><h3>Recent dictations</h3><p>Optionally keep your last 50 dictations and their AI versions on the phone, ready to copy. Long-press the bubble for a quick menu.</p><span class="big">50</span></div>
+    <div class="tile t-wide t-yellow"><div class="glyph">{ic('<path d="M4 17l6-6-6-6M12 19h8"/>')}</div><h3>Voice commands</h3><p>Say what you want and end with “go ahead”: alarms, timers, open an app, search, directions, music, the flashlight, calls, WhatsApp messages, replies and calendar events. You see what it understood first, and can fix it.</p></div>
+    <div class="tile t-mint"><div class="glyph">{ic('<path d="M12 3a4 4 0 014 4v3a4 4 0 01-8 0V7a4 4 0 014-4z"/><path d="M3 10c1 0 1.5-2 3-2M21 10c-1 0-1.5-2-3-2M12 17v4"/>')}</div><h3>Wake word</h3><p>While the bubble is on screen, say “Hey Voxy” (or your own word, set by voice). Hands-free, heard on the phone.</p></div>
+    <div class="tile t-lime"><div class="glyph">{ic('<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>')}</div><h3>Voice notes</h3><p>“Take a note … save it.” AI gives it a title and tidies it; your own words are kept.</p></div>
+    <div class="tile t-wide t-pink"><div class="glyph round">{ic('<path d="M4 5h16v10H8l-4 4z"/><path d="M8 9h8M8 12h5"/>')}</div><h3>WhatsApp auto-reply</h3><p>“I'm studying for 2 hours, auto reply, go ahead.” Everyone who messages gets one polite reply on your behalf; groups are skipped. “I'm back” ends it.</p></div>
+    <div class="tile t-wide t-orange"><div class="glyph round">{ic('<path d="M12 3c1 3 5 5 5 10a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/>')}</div><h3>Roast mode</h3><p>Optional: friends on your roast list who keep spamming get up to five AI comebacks, each one sharper, the last one signing off for good.</p></div>
   </div>
 </div></section>
 
@@ -245,15 +250,13 @@ download = page_hero("Download VoxType", "Free for Android. Open this page on yo
       {table(["Item", "Requirement"], [["Android", "8.0 (Oreo) or later"], ["Microphone", "Built-in or headset"], ["Storage", "Less than 1 MB"], ["Internet", "Only for online engines and AI rewrite"], ["API key", "Optional, only for online providers"]])}
       <h2 id="releases">What's new in {VERSION}</h2>
       <ul>
-        <li><b>Voice notes</b>: tap the bubble and start with “take a note”, then finish with “save it”. Your words go to Notes instead of the text box (also from the app, the bubble's menu, the notification or the Quick Settings tile). VoxType fixes the grammar and rephrases your note clearly, and keeps your own words too.</li>
-        <li>Speaker is now <b>VoxType</b>. Same app, new name. Install this version over the old one: your settings and keys are kept.</li>
-        <li>Meet the new floating character: he leans on the edge of your screen, pulls his headphones down and types on his laptop while you talk.</li>
-        <li>Save your own AI rewrite prompts with a name, and switch prompts from the app or from the bubble's quick menu.</li>
-        <li>AI rewrite uses a draft card: your words collect next to the bubble, you can edit them, and the whole text is rewritten at once when you tap Send.</li>
-        <li>Long-press the bubble for a quick menu to switch AI rewrite on or off, change the prompt, or open the app.</li>
-        <li>When no text box is selected, the result is copied to the clipboard.</li>
-        <li>Recent dictations: optionally keep your last 50 dictations and their AI versions on the phone.</li>
-        <li>Model lists load from each provider and show only the models your key can use.</li>
+        <li><b>Wake word</b>: with the bubble on screen, say “Hey Voxy” (or your own word) and VoxType wakes up with a chime, hands-free. <b>Set by voice</b> records your word a few times so your phone recognises it reliably. Heard on the phone; audio is never kept.</li>
+        <li><b>Voice commands</b>: say what you want and finish with “go ahead”: set an alarm or timer, open an app, search, get directions, control music, the flashlight, call someone, send a WhatsApp message, reply to a message, or add a calendar event. The command shows on a card first, so you can fix it by typing or speaking.</li>
+        <li><b>WhatsApp auto-reply</b>: “I'm studying for 2 hours, auto reply, go ahead” answers everyone who messages you once, politely, on your behalf. Groups are skipped; “I'm back” ends it and shows who got a reply.</li>
+        <li><b>Roast mode</b> (optional): friends on your roast list who keep messaging while you're busy get up to five escalating AI comebacks.</li>
+        <li><b>New look</b>: the app now matches this website, with four short tabs (Home, Voice, AI, More) instead of one long screen, and darker, easier-to-read text.</li>
+        <li>Voice notes can be edited, and saving is more reliable. Plus many fixes to listening, typing and the floating character.</li>
+        <li>Install this version over the old one: your settings, notes and keys are kept.</li>
       </ul>
       <h2 id="verify">Check your download</h2>
       <p>Optional. Compare these values to make sure the file is genuine and unchanged.</p>
