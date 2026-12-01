@@ -434,3 +434,47 @@ details.q .a p:last-child { margin: 0; }
   .footer .cols { grid-template-columns: 1fr 1fr; }
   .footer .cols > div:first-child { grid-column: 1 / -1; }
 }
+
+/* ---- "Try everything from the demo" notice strip (download + demo links) ---- */
+.notice-strip { background: var(--lime); border-bottom: var(--line); padding: 18px 0; }
+.notice-strip .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; }
+.notice-strip p { margin: 0; font-size: 18px; max-width: 640px; }
+.notice-strip .soon {
+  display: inline-block; margin-left: 4px; padding: 2px 12px; background: var(--ink); color: var(--yellow);
+  border-radius: 999px; font: 14px var(--display); letter-spacing: .02em; transform: rotate(-2deg); white-space: nowrap;
+}
+.ns-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+/* ---- Demo video card: a plain link, so nothing loads from YouTube until it is clicked ---- */
+.demo-card {
+  display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); background: var(--white); border: var(--line);
+  border-radius: 22px; box-shadow: var(--hard); overflow: hidden; color: var(--ink); text-decoration: none;
+  transition: transform .1s, box-shadow .1s;
+}
+.demo-card:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--ink); }
+.demo-card:focus-visible { outline: 4px solid var(--blue); outline-offset: 4px; }
+.demo-screen {
+  position: relative; min-height: 300px; display: grid; place-items: center; border-right: var(--line);
+  background: repeating-linear-gradient(-45deg, var(--purple) 0 26px, #7a4bea 26px 52px);
+}
+.demo-play {
+  width: 104px; height: 104px; border-radius: 50%; background: var(--yellow); border: var(--line); box-shadow: var(--hard);
+  position: relative;
+}
+.demo-play::after {
+  content: ""; position: absolute; left: 40px; top: 30px; border-style: solid; border-width: 22px 0 22px 36px;
+  border-color: transparent transparent transparent var(--ink);
+}
+.demo-label {
+  position: absolute; left: 18px; bottom: 18px; background: var(--white); border: var(--line); border-radius: 999px;
+  padding: 6px 16px; font: 15px var(--display);
+}
+.demo-list { display: flex; flex-direction: column; gap: 10px; padding: 28px; font-size: 17px; justify-content: center; }
+.demo-list b { font: 22px var(--display); margin-bottom: 4px; }
+.demo-note { margin: 22px 0 0; font-size: 18px; }
+.demo-note a { font-weight: 700; }
+@media (max-width: 760px) {
+  .demo-card { grid-template-columns: minmax(0, 1fr); }
+  .demo-screen { min-height: 210px; border-right: 0; border-bottom: var(--line); }
+  .notice-strip p { font-size: 16px; }
+}

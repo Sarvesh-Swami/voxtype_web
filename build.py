@@ -6,6 +6,7 @@ ROOT = pathlib.Path(__file__).resolve().parent
 OUT = ROOT
 
 VERSION, SIZE, DATE, APK = "1.2.0", "726 KB", "30 November 2026", "downloads/VoxType-1.2.0.apk"
+DEMO = "https://www.youtube.com/watch?v=WXJg5yEeu1k"
 SHA256 = "4344506b80dba758682af286c213d1b4de972d101f0fd24aebf79497e4e55539"
 CERT = "52:5B:2F:12:A2:2F:F3:5B:D2:0E:71:F5:61:83:73:1B:EF:B8:4A:D0:28:DC:85:5D:95:39:55:66:2F:FA:D5:92"
 
@@ -23,7 +24,7 @@ I_SLIDERS = ic('<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16"
 I_BOLT = ic('<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>')
 SHIELD = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>'
 
-NAV = [("index.html", "Home"), ("index.html#features", "Features"), ("download.html", "Download"),
+NAV = [("index.html", "Home"), ("index.html#features", "Features"), ("index.html#demo", "Demo"), ("download.html", "Download"),
        ("guide.html", "Setup Guide"), ("faq.html", "FAQ"), ("privacy.html", "Privacy")]
 
 def page(file, doc_title, desc, body):
@@ -68,6 +69,12 @@ def page(file, doc_title, desc, body):
 </html>
 '''
 
+def notice():
+    return f'''<div class="notice-strip"><div class="wrap">
+  <p><b>Try everything from the demo:</b> download the app to test every feature you see in the video. <span class="soon">Coming soon to Google Play</span></p>
+  <div class="ns-actions"><a class="btn btn-sm" href="download.html">{DL}Download the app</a><a class="btn btn-sm btn-white" href="{DEMO}" target="_blank" rel="noopener">&#9654; Watch the demo</a></div>
+</div></div>'''
+
 def page_hero(title, sub):
     return f'''<section class="page-hero"><span class="shape s-circle p1"></span><span class="shape s-half p2"></span><span class="shape p3"></span><div class="wrap">
   <h1>{title}</h1>
@@ -87,12 +94,12 @@ def side(title, items):
 home = f'''<section class="hero">
   <div class="wrap">
     <div class="hero-copy">
-      <span class="tag"><b>NEW</b>VoxType {VERSION} &middot; now with AI rewrite</span>
+      <span class="tag"><b>NEW</b>VoxType {VERSION} &middot; wake word, voice commands &amp; auto-reply</span>
       <h1><span>Talk.</span><span class="stripes">It types.</span><span><span class="hl">Anywhere.</span></span></h1>
       <p class="lead">A floating microphone for every app on your Android phone. Tap it, say the thing, and your words land right where you're writing.</p>
       <div class="actions">
         <a class="btn" href="download.html">{DL}Download free</a>
-        <a class="btn btn-white btn-round" href="#how">How it works &rarr;</a>
+        <a class="btn btn-white btn-round" href="#demo">&#9654; Watch the demo</a>
       </div>
     </div>
     <div class="hero-art" aria-hidden="true">
@@ -115,6 +122,8 @@ home = f'''<section class="hero">
     </div>
   </div>
 </section>
+
+{notice()}
 
 <div class="marquee" aria-hidden="true"><div class="track">
   <span>Talk</span><span>&#10033; Type</span><span>Send</span><span>&#10033; Any app</span><span>No keyboard</span><span>&#10033; No account</span><span>Talk</span><span>&#10033; Type</span><span>Send</span><span>&#10033; Any app</span><span>No keyboard</span><span>&#10033; No account</span>
@@ -142,6 +151,27 @@ home = f'''<section class="hero">
     <div class="tile t-wide t-pink"><div class="glyph round">{ic('<path d="M4 5h16v10H8l-4 4z"/><path d="M8 9h8M8 12h5"/>')}</div><h3>WhatsApp auto-reply</h3><p>“I'm studying for 2 hours, auto reply, go ahead.” Everyone who messages gets one polite reply on your behalf; groups are skipped. “I'm back” ends it.</p></div>
     <div class="tile t-wide t-orange"><div class="glyph round">{ic('<path d="M12 3c1 3 5 5 5 10a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/>')}</div><h3>Roast mode</h3><p>Optional: friends on your roast list who keep spamming get up to five AI comebacks, each one sharper, the last one signing off for good.</p></div>
   </div>
+</div></section>
+
+<section class="section" id="demo"><div class="wrap">
+  <div class="head">
+    <span class="label">Demo</span>
+    <h2>See it <span class="hl pink">in action.</span></h2>
+    <p>Every feature in one short video. Then download the app and try them yourself.</p>
+  </div>
+  <a class="demo-card" href="{DEMO}" target="_blank" rel="noopener" aria-label="Watch the VoxType demo on YouTube (opens in a new tab)">
+    <span class="demo-screen"><span class="demo-play" aria-hidden="true"></span><span class="demo-label">Watch on YouTube &#8599;</span></span>
+    <span class="demo-list">
+      <b>In the demo</b>
+      <span>01 &middot; Voice typing in any app, in Hinglish</span>
+      <span>02 &middot; AI rewrite: rough speech to clean text</span>
+      <span>03 &middot; Voice notes: “take a note … save it”</span>
+      <span>04 &middot; Wake word: “Hey Voxy”, hands-free</span>
+      <span>05 &middot; Voice commands ending in “go ahead”</span>
+      <span>06 &middot; WhatsApp auto-reply and roast mode</span>
+    </span>
+  </a>
+  <p class="demo-note">Want to try it? <a href="download.html">Download the app</a> to test every feature from the demo. Coming soon to Google Play.</p>
 </div></section>
 
 <section class="section yellow" id="how"><div class="wrap">
@@ -212,7 +242,7 @@ home = f'''<section class="hero">
 </section>'''
 
 # ================================================================ DOWNLOAD
-download = page_hero("Download VoxType", "Free for Android. Open this page on your phone, tap Download, and install it directly.") + f'''
+download = page_hero("Download VoxType", "Free for Android. Open this page on your phone, tap Download, and install it directly.") + notice() + f'''
 <div class="wrap">
   <div class="dl">
     <div class="dl-card">
@@ -230,7 +260,7 @@ download = page_hero("Download VoxType", "Free for Android. Open this page on yo
     </div>
     <div class="dl-main article">
       <h2>How to install</h2>
-      <p>VoxType isn't on Google Play yet, so Android asks you to confirm a couple of things the first time.</p>
+      <p>VoxType is <b>coming soon to Google Play</b>. Until then, install it from here; Android asks you to confirm a couple of things the first time. This version has every feature from the <a href="{DEMO}" target="_blank" rel="noopener">demo video</a>.</p>
       <ol class="numbered">
         <li><b>Download the file.</b> If your browser asks whether to keep it, choose <i>Download anyway</i>.</li>
         <li><b>Open it</b> from the download notification or your Downloads folder.</li>
